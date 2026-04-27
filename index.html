@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BabuToys সরিষা বালিশ — নবজাতকের জন্য সেরা</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --pr:#5B1A6E;--pr-m:#7B2D8E;--pr-l:#9B4DCA;--pr-pale:#F3E8FA;
+            --pk:#FF6B9D;--pk-l:#FFE0EC;--pk-pale:#FFF5F9;
+            --yw:#FFD93D;--yw-l:#FFF8DC;--yw-d:#F5C518;
+            --cr:#FFF9F0;--wh:#fff;--dk:#1E0A2E;--tx:#3D244F;--tx-l:#7A6488;--tx-m:#A08CAE;
+            --bd:#E8D5F0;--gd:linear-gradient(135deg,var(--pr),var(--pk));
+            --sh:0 20px 60px rgba(91,26,110,.12);
+            --r:20px;--r-lg:32px;--r-full:9999px;
+        }
+        html{scroll-behavior:smooth}
+        body{font-family:'Noto Sans Bengali',sans-serif;background:var(--cr);color:var(--tx);overflow-x:hidden;line-height:1.8}
+        ::-webkit-scrollbar{width:6px}
+        ::-webkit-scrollbar-track{background:var(--cr)}
+        ::-webkit-scrollbar-thumb{background:var(--pr-pale);border-radius:3px}
+        ::-webkit-scrollbar-thumb:hover{background:var(--pr-l)}
+        img{max-width:100%;display:block}
+        a{text-decoration:none;color:inherit}
+
+        /* ═══ KEYFRAMES ═══ */
+        @keyframes heroFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-18px) rotate(1deg)}}
+        @keyframes orbitSpin{from{transform:rotate(0deg) translateX(200px) rotate(0deg)}to{transform:rotate(360deg) translateX(200px) rotate(-360deg)}}
+        @keyframes orbitSpin2{from{transform:rotate(120deg) translateX(200px) rotate(-120deg)}to{transform:rotate(480deg) translateX(200px) rotate(-480deg)}}
+        @keyframes orbitSpin3{from{transform:rotate(240deg) translateX(200px) rotate(-240deg)}to{transform:rotate(600deg) translateX(200px) rotate(-600deg)}}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes fadeDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes fadeLeft{from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:translateX(0)}}
+        @keyframes fadeRight{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
+        @keyframes scaleIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+        @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+        @keyframes pulse-ring{0%{transform:scale(.9);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+        @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+        @keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-5%,-10%)}20%{transform:translate(-15%,5%)}30%{transform:translate(7%,-25%)}40%{transform:translate(-5%,25%)}50%{transform:translate(-15%,10%)}60%{transform:translate(15%,0)}70%{transform:translate(0,15%)}80%{transform:translate(3%,35%)}90%{transform:translate(-10%,10%)}}
+        @keyframes morph{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}50%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%}}
+        @keyframes drawLine{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+        @keyframes countUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes wiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+
+        /* ═══ UTILITY ═══ */
+        .container{max-width:1240px;margin:0 auto;padding:0 24px}
+        .sr{opacity:0;transform:translateY(45px);transition:all .9s cubic-bezier(.16,1,.3,1)}.sr.vis{opacity:1;transform:translateY(0)}
+        .sr.d1{transition-delay:.1s}.sr.d2{transition-delay:.2s}.sr.d3{transition-delay:.3s}.sr.d4{transition-delay:.4s}.sr.d5{transition-delay:.5s}.sr.d6{transition-delay:.6s}.sr.d7{transition-delay:.7s}.sr.d8{transition-delay:.8s}
+
+        /* ═══ TICKER ═══ */
+        .ticker{position:fixed;top:0;left:0;right:0;z-index:1001;background:var(--dk);padding:9px 0;overflow:hidden}
+        .ticker-track{display:flex;animation:ticker 28s linear infinite;white-space:nowrap}
+        .ticker-track span{padding:0 32px;font-size:12px;font-weight:600;color:rgba(255,255,255,.85);display:inline-flex;align-items:center;gap:8px;letter-spacing:.3px}
+        .ticker-track span i{color:var(--yw);font-size:10px}
+
+        /* ═══ NAV ═══ */
+        .nav{position:fixed;top:36px;left:0;right:0;z-index:1000;padding:14px 0;transition:all .4s ease;background:transparent}
+        .nav.scrolled{background:rgba(255,249,240,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:10px 0;box-shadow:0 4px 30px rgba(91,26,110,.08)}
+        .nav-inner{max-width:1240px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+        .nav-logo{display:flex;align-items:center;gap:10px}
+        .nav-logo img{height:44px;transition:transform .3s}
+        .nav-logo:hover img{transform:scale(1.06) rotate(-2deg)}
+        .nav-menu{display:flex;gap:4px;align-items:center}
+        .nav-menu a{font-size:13px;font-weight:600;color:var(--tx);padding:9px 18px;border-radius:var(--r-full);transition:all .3s}
+        .nav-menu a:hover{background:var(--pr-pale);color:var(--pr)}
+        .nav-cta{background:var(--gd)!important;color:var(--wh)!important;font-weight:700!important;box-shadow:0 4px 20px rgba(91,26,110,.25)}
+        .nav-cta:hover{transform:translateY(-2px)!important;box-shadow:0 8px 30px rgba(91,26,110,.35)!important}
+        .mob-btn{display:none;background:none;border:none;font-size:22px;color:var(--pr);cursor:pointer;padding:8px}
+        .nav-menu.open{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);left:16px;right:16px;background:var(--wh);padding:16px;border-radius:var(--r-lg);box-shadow:var(--sh);border:1px solid var(--bd);gap:4px}
+
+        /* ═══ HERO ═══ */
+        .hero{min-height:100vh;padding:140px 24px 80px;position:relative;overflow:hidden;background:var(--cr)}
+        .hero-bg{position:absolute;inset:0;z-index:0}
+        .hero-blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35}
+        .hero-blob.b1{width:600px;height:600px;background:var(--pr-pale);top:-10%;right:-5%;animation:morph 12s ease-in-out infinite}
+        .hero-blob.b2{width:500px;height:500px;background:var(--pk-pale);bottom:-5%;left:-5%;animation:morph 15s ease-in-out 3s infinite}
+        .hero-blob.b3{width:350px;height:350px;background:var(--yw-l);top:40%;left:30%;animation:morph 10s ease-in-out 6s infinite}
+        .hero-grain{position:absolute;inset:0;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
+        .hero-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative;z-index:2}
+        .hero-content{animation:fadeLeft 1s cubic-bezier(.16,1,.3,1) forwards}
+        .hero-tag{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--yw),var(--yw-d));color:var(--dk);font-size:12px;font-weight:800;padding:8px 20px;border-radius:var(--r-full);margin-bottom:28px;letter-spacing:.5px;text-transform:uppercase;box-shadow:0 4px 20px rgba(255,217,61,.25)}
+        .hero-tag .dot{width:8px;height:8px;border-radius:50%;background:#e74c3c;animation:pulse-ring 1.5s infinite;position:relative}
+        .hero-tag .dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid #e74c3c;animation:pulse-ring 1.5s infinite}
+        .hero-h1{font-size:52px;font-weight:900;line-height:1.15;color:var(--dk);margin-bottom:6px;letter-spacing:-.5px}
+        .hero-h1 .grad{background:var(--gd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .hero-h2{font-size:20px;font-weight:600;color:var(--pr-l);margin-bottom:22px}
+        .hero-p{font-size:15px;color:var(--tx-l);margin-bottom:36px;max-width:460px;line-height:1.9}
+        .hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+        .btn{display:inline-flex;align-items:center;gap:10px;font-family:inherit;font-size:15px;font-weight:700;padding:16px 34px;border-radius:var(--r-full);border:none;cursor:pointer;transition:all .35s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden}
+        .btn-p{background:var(--gd);color:var(--wh);box-shadow:0 8px 30px rgba(91,26,110,.3)}
+        .btn-p:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(91,26,110,.4)}
+        .btn-p::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transform:translateX(-100%);transition:transform .6s}
+        .btn-p:hover::after{transform:translateX(100%)}
+        .btn-s{background:var(--wh);color:var(--pr);border:2px solid var(--bd);box-shadow:0 4px 15px rgba(91,26,110,.06)}
+        .btn-s:hover{border-color:var(--pr-l);background:var(--pr-pale);transform:translateY(-4px);box-shadow:0 8px 25px rgba(91,26,110,.12)}
+        .hero-trust{display:flex;gap:24px;flex-wrap:wrap}
+        .trust-pill{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);padding:10px 18px;border-radius:var(--r-full);border:1px solid var(--bd);font-size:12px;font-weight:600;color:var(--tx);transition:all .3s}
+        .trust-pill:hover{background:var(--wh);transform:translateY(-2px);box-shadow:0 6px 20px rgba(91,26,110,.08)}
+        .trust-pill .ic{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px}
+        .ic-g{background:#E8F5E9;color:#43A047}.ic-b{background:#E3F2FD;color:#1E88E5}.ic-o{background:#FFF3E0;color:#FB8C00}
+
+        /* ═══ 3D SHOWCASE ═══ */
+        .hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:520px;animation:fadeRight 1s cubic-bezier(.16,1,.3,1) .2s both}
+        .orbit-center{position:relative;width:400px;height:400px}
+        .orbit-ring{position:absolute;inset:0;border:1px dashed rgba(155,77,202,.15);border-radius:50%;animation:morph 20s ease-in-out infinite}
+        .orbit-ring.r2{inset:-30px;border-color:rgba(255,107,157,.1);animation-delay:-7s}
+        .orbit-ring.r3{inset:-60px;border-color:rgba(255,217,61,.08);animation-delay:-13s}
+        .main-product{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;animation:heroFloat 6s ease-in-out infinite;cursor:pointer;z-index:5;filter:drop-shadow(0 30px 60px rgba(91,26,110,.18));transition:filter .4s}
+        .main-product:hover{filter:drop-shadow(0 40px 80px rgba(91,26,110,.28))}
+        .main-product img{width:100%;height:100%;object-fit:contain;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+        .main-product:hover img{transform:scale(1.08)}
+        .orbit-item{position:absolute;width:85px;height:85px;background:var(--wh);border-radius:18px;box-shadow:0 8px 30px rgba(91,26,110,.1);display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:4;transition:all .4s cubic-bezier(.16,1,.3,1);border:2px solid transparent;cursor:pointer}
+        .orbit-item img{width:100%;height:100%;object-fit:contain;transition:transform .3s}
+        .orbit-item:hover{transform:scale(1.18)!important;border-color:var(--pr-l);box-shadow:0 12px 40px rgba(91,26,110,.2)}
+        .orbit-item:hover img{transform:scale(1.1)}
+        .o1{top:0;left:50%;transform:translateX(-50%);animation:wiggle 4s ease-in-out infinite}
+        .o2{top:18%;right:0;animation:wiggle 5s ease-in-out 1s infinite}
+        .o3{bottom:18%;right:0;animation:wiggle 4.5s ease-in-out 2s infinite}
+        .o4{bottom:0;left:50%;transform:translateX(-50%);animation:wiggle 5.5s ease-in-out .5s infinite}
+        .sparkle{position:absolute;width:6px;height:6px;z-index:6}
+        .sparkle::before,.sparkle::after{content:'';position:absolute;background:var(--yw);border-radius:1px}
+        .sparkle::before{width:100%;height:2px;top:50%;transform:translateY(-50%)}
+        .sparkle::after{height:100%;width:2px;left:50%;transform:translateX(-50%)}
+        .sp1{top:8%;left:12%;animation:scaleIn 2s ease-in-out infinite}
+        .sp2{top:15%;right:8%;animation:scaleIn 2s ease-in-out .6s infinite}
+        .sp3{bottom:25%;left:5%;animation:scaleIn 2.5s ease-in-out 1.2s infinite}
+        .sp4{bottom:8%;right:15%;animation:scaleIn 2s ease-in-out 1.8s infinite}
+        .sp5{top:45%;left:2%;animation:scaleIn 3s ease-in-out .3s infinite}
+        .sp6{top:35%;right:3%;animation:scaleIn 2.8s ease-in-out 1.5s infinite}
+
+        /* ═══ STATS BAR ═══ */
+        .stats{padding:0 24px;margin-top:-40px;position:relative;z-index:10}
+        .stats-inner{max-width:900px;margin:0 auto;background:var(--wh);border-radius:var(--r-lg);box-shadow:var(--sh);display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--bd);overflow:hidden}
+        .stat-item{padding:32px 20px;text-align:center;border-right:1px solid var(--bd);transition:background .3s}
+        .stat-item:last-child{border:none}
+        .stat-item:hover{background:var(--pr-pale)}
+        .stat-num{font-size:32px;font-weight:900;color:var(--pr);line-height:1.2}
+        .stat-num span{font-size:18px;font-weight:700}
+        .stat-lbl{font-size:12px;font-weight:600;color:var(--tx-l);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+
+        /* ═══ SECTION HEADERS ═══ */
+        .sec-head{text-align:center;margin-bottom:56px}
+        .sec-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:3px;color:var(--pr);margin-bottom:16px}
+        .sec-tag::before,.sec-tag::after{content:'';width:24px;height:2px;background:var(--gd);border-radius:1px}
+        .sec-t{font-size:36px;font-weight:900;color:var(--dk);line-height:1.25;letter-spacing:-.3px}
+        .sec-desc{font-size:15px;color:var(--tx-l);max-width:520px;margin:12px auto 0;line-height:1.8}
+
+        /* ═══ FEATURES ═══ */
+        .features{padding:100px 24px;background:var(--wh)}
+        .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+        .feat{background:var(--cr);border-radius:var(--r-lg);padding:32px 24px;text-align:center;border:1px solid transparent;transition:all .5s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden}
+        .feat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gd);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+        .feat:hover::before{transform:scaleX(1)}
+        .feat:hover{background:var(--wh);border-color:var(--bd);transform:translateY(-10px);box-shadow:var(--sh)}
+        .feat-ic{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 20px;transition:all .4s}
+        .feat:hover .feat-ic{transform:scale(1.1) rotate(-5deg)}
+        .fi-p{background:var(--pr-pale);color:var(--pr)}.fi-k{background:var(--pk-l);color:var(--pk)}.fi-y{background:var(--yw-l);color:var(--yw-d)}.fi-g{background:#E8F5E9;color:#43A047}
+        .feat h3{font-size:16px;font-weight:800;color:var(--dk);margin-bottom:8px}
+        .feat p{font-size:13px;color:var(--tx-l);line-height:1.8}
+
+        /* ═══ GALLERY ═══ */
+        .gallery{padding:100px 24px;background:linear-gradient(180deg,var(--pr-pale) 0%,var(--cr) 100%);position:relative}
+        .gal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+        .gal-item{position:relative;background:var(--wh);border-radius:var(--r-lg);padding:28px 16px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;border:2px solid transparent;cursor:pointer;transition:all .5s cubic-bezier(.16,1,.3,1);box-shadow:0 4px 20px rgba(91,26,110,.05)}
+        .gal-item:hover{border-color:var(--pr-l);transform:translateY(-12px) scale(1.02);box-shadow:0 24px 60px rgba(91,26,110,.15)}
+        .gal-item img{max-width:170px;max-height:190px;object-fit:contain;transition:all .5s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 8px 20px rgba(0,0,0,.08))}
+        .gal-item:hover img{transform:scale(1.12) rotate(-3deg);filter:drop-shadow(0 16px 35px rgba(91,26,110,.15))}
+        .gal-lbl{margin-top:16px;font-size:12px;font-weight:700;color:var(--pr);text-align:center;letter-spacing:.3px}
+        .gal-badge{position:absolute;top:14px;right:14px;background:var(--gd);color:var(--wh);font-size:9px;font-weight:800;padding:4px 14px;border-radius:var(--r-full);letter-spacing:.5px;text-transform:uppercase}
+        .gal-item::after{content:'\f00e';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(91,26,110,.85);color:var(--wh);font-size:24px;border-radius:var(--r-lg);opacity:0;transition:opacity .3s}
+        .gal-item:hover::after{opacity:1}
+
+        /* ═══ DETAILS ═══ */
+        .details{padding:100px 24px;background:var(--wh)}
+        .det-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+        .det-img{position:relative;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(135deg,var(--pr-pale),var(--pk-pale),var(--yw-l));padding:48px;display:flex;align-items:center;justify-content:center}
+        .det-img::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239B4DCA' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+        .det-img img{max-width:300px;animation:heroFloat 5s ease-in-out infinite;filter:drop-shadow(0 25px 50px rgba(91,26,110,.15));position:relative;z-index:2;cursor:pointer;transition:transform .4s}
+        .det-img img:hover{transform:scale(1.06)!important}
+        .det-img .float-badge{position:absolute;bottom:24px;right:24px;background:var(--wh);padding:10px 20px;border-radius:var(--r-full);box-shadow:0 8px 25px rgba(91,26,110,.12);font-size:12px;font-weight:700;color:var(--pr);z-index:3;display:flex;align-items:center;gap:8px;animation:wiggle 3s ease-in-out infinite}
+        .det-img .float-badge i{color:var(--yw-d)}
+        .spec-list{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+        .spec{display:flex;align-items:flex-start;gap:16px;padding:18px 22px;background:var(--cr);border-radius:var(--r);border-left:4px solid var(--pr-pale);transition:all .35s}
+        .spec:hover{background:var(--pr-pale);border-left-color:var(--pr);transform:translateX(8px)}
+        .spec .s-ic{width:40px;height:40px;border-radius:12px;background:var(--wh);color:var(--pr);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;transition:all .35s;box-shadow:0 2px 8px rgba(91,26,110,.06)}
+        .spec:hover .s-ic{background:var(--pr);color:var(--wh)}
+        .spec strong{display:block;font-size:14px;font-weight:800;color:var(--dk)}
+        .spec span{font-size:12px;color:var(--tx-l)}
+
+        /* ═══ COMPARISON ═══ */
+        .compare{padding:100px 24px;background:var(--cr)}
+        .cmp-table{max-width:800px;margin:0 auto;background:var(--wh);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh);border:1px solid var(--bd)}
+        .cmp-row{display:grid;grid-template-columns:1.6fr 1fr 1fr;border-bottom:1px solid var(--bd);transition:background .3s}
+        .cmp-row:last-child{border:none}
+        .cmp-row:hover{background:var(--pr-pale)}
+        .cmp-row.hdr{background:var(--dk);color:var(--wh)}
+        .cmp-row.hdr:hover{background:var(--dk)}
+        .cmp-cell{padding:18px 24px;font-size:14px;display:flex;align-items:center;gap:8px}
+        .cmp-cell:not(:first-child){justify-content:center}
+        .cmp-row.hdr .cmp-cell{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+        .chk{color:#43A047;font-size:16px}.x-mark{color:#e74c3c;font-size:16px}
+        .best-badge{display:inline-flex;background:var(--gd);color:var(--wh);font-size:9px;font-weight:800;padding:3px 10px;border-radius:var(--r-full);text-transform:uppercase;letter-spacing:.5px}
+
+        /* ═══ TESTIMONIALS ═══ */
+        .testimonials{padding:100px 24px;background:var(--wh)}
+        .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+        .test{background:var(--cr);border-radius:var(--r-lg);padding:32px;border:1px solid transparent;transition:all .4s;position:relative}
+        .test:hover{border-color:var(--bd);transform:translateY(-6px);box-shadow:var(--sh)}
+        .test-stars{display:flex;gap:3px;margin-bottom:16px}
+        .test-stars i{color:var(--yw-d);font-size:14px}
+        .test p{font-size:14px;color:var(--tx);line-height:1.9;margin-bottom:20px;font-style:italic}
+        .test-author{display:flex;align-items:center;gap:12px}
+        .test-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:var(--wh)}
+        .test-author strong{display:block;font-size:13px;font-weight:700;color:var(--dk)}
+        .test-author span{font-size:11px;color:var(--tx-l)}
+        .test::before{content:'\201C';position:absolute;top:16px;right:24px;font-size:60px;font-family:Georgia,serif;color:var(--pr-pale);line-height:1}
+
+        /* ═══ WHY ORDER ═══ */
+        .why{padding:100px 24px;background:var(--dk);color:var(--wh);position:relative;overflow:hidden}
+        .why::before{content:'';position:absolute;top:-200px;right:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(155,77,202,.15),transparent 70%);border-radius:50%}
+        .why::after{content:'';position:absolute;bottom:-200px;left:-200px;width:400px;height:400px;background:radial-gradient(circle,rgba(255,107,157,.1),transparent 70%);border-radius:50%}
+        .why .sec-tag{color:var(--yw)}
+        .why .sec-t{color:var(--wh)}
+        .why .sec-desc{color:rgba(255,255,255,.55)}
+        .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+        .why-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:var(--r-lg);padding:36px 24px;text-align:center;transition:all .4s;backdrop-filter:blur(8px);position:relative;overflow:hidden}
+        .why-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--yw),transparent);opacity:0;transition:opacity .4s}
+        .why-card:hover::before{opacity:1}
+        .why-card:hover{background:rgba(255,255,255,.08);transform:translateY(-8px);border-color:rgba(255,255,255,.1)}
+        .why-ic{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--yw),var(--yw-d));color:var(--dk);display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 20px;transition:transform .3s}
+        .why-card:hover .why-ic{transform:scale(1.12) rotate(8deg)}
+        .why-card h3{font-size:16px;font-weight:800;margin-bottom:10px}
+        .why-card p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.8}
+
+        /* ═══ CTA ═══ */
+        .cta{padding:100px 24px;background:linear-gradient(160deg,var(--pr-pale) 0%,var(--cr) 50%,var(--pk-pale) 100%)}
+        .cta-box{max-width:780px;margin:0 auto;background:var(--wh);border-radius:var(--r-lg);padding:64px 48px;text-align:center;position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(91,26,110,.12);border:1px solid var(--bd)}
+        .cta-box::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--pr),var(--pk),var(--yw),var(--pr));background-size:300% 100%;animation:shimmer 4s linear infinite}
+        .cta-box::after{content:'';position:absolute;top:-50%;right:-30%;width:400px;height:400px;background:radial-gradient(circle,rgba(255,217,61,.08),transparent 70%);border-radius:50%;pointer-events:none}
+        .cta-box h2{font-size:30px;font-weight:900;color:var(--dk);margin-bottom:14px;position:relative}
+        .cta-box>p{font-size:15px;color:var(--tx-l);margin-bottom:36px;max-width:480px;margin-left:auto;margin-right:auto;position:relative}
+        .cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:28px;position:relative}
+        .btn-wa{background:#25D366;color:var(--wh);box-shadow:0 8px 25px rgba(37,211,102,.25)}
+        .btn-wa:hover{transform:translateY(-4px);box-shadow:0 14px 35px rgba(37,211,102,.35)}
+        .btn-msg{background:#0084FF;color:var(--wh);box-shadow:0 8px 25px rgba(0,132,255,.25)}
+        .btn-msg:hover{transform:translateY(-4px);box-shadow:0 14px 35px rgba(0,132,255,.35)}
+        .cta-phone{font-size:15px;color:var(--tx);font-weight:700;position:relative}
+        .cta-phone a{color:var(--pr);transition:color .3s}
+        .cta-phone a:hover{color:var(--pk)}
+        .cta-phone i{color:var(--pr);margin-right:6px}
+        .cta-note{font-size:12px;color:var(--tx-l);margin-top:20px;position:relative;display:flex;align-items:center;justify-content:center;gap:8px}
+        .cta-note i{color:#43A047}
+
+        /* ═══ FOOTER ═══ */
+        .foot{background:var(--dk);color:rgba(255,255,255,.45);padding:48px 24px 28px}
+        .foot-inner{max-width:1240px;margin:0 auto;text-align:center}
+        .foot-logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px}
+        .foot-logo img{height:40px;opacity:.9}
+        .foot p{font-size:13px}
+        .foot-links{display:flex;gap:24px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+        .foot-links a{color:rgba(255,255,255,.4);font-size:13px;transition:color .3s;display:inline-flex;align-items:center;gap:6px}
+        .foot-links a:hover{color:var(--yw)}
+        .foot-copy{margin-top:24px;font-size:11px;opacity:.35}
+
+        /* ═══ LIGHTBOX ═══ */
+        .lb{position:fixed;inset:0;background:rgba(30,10,46,.92);backdrop-filter:blur(12px);z-index:10000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .4s;cursor:pointer}
+        .lb.on{opacity:1;visibility:visible}
+        .lb img{max-width:85%;max-height:85%;object-fit:contain;transform:scale(.85);transition:transform .5s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 30px 60px rgba(91,26,110,.3))}
+        .lb.on img{transform:scale(1)}
+        .lb-x{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);border:none;color:var(--wh);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s}
+        .lb-x:hover{background:rgba(255,255,255,.15);transform:rotate(90deg)}
+
+        /* ═══ BACK TO TOP ═══ */
+        .btt{position:fixed;bottom:28px;right:28px;width:48px;height:48px;border-radius:50%;background:var(--gd);color:var(--wh);border:none;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:999;opacity:0;transform:translateY(20px);transition:all .4s;box-shadow:0 6px 20px rgba(91,26,110,.3)}
+        .btt.vis{opacity:1;transform:translateY(0)}
+        .btt:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(91,26,110,.4)}
+
+        /* ═══ TOAST ═══ */
+        .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--dk);color:var(--wh);padding:14px 28px;border-radius:var(--r-full);font-size:13px;font-weight:700;box-shadow:0 12px 40px rgba(30,10,46,.3);z-index:9999;opacity:0;transition:all .5s cubic-bezier(.16,1,.3,1);display:flex;align-items:center;gap:10px;white-space:nowrap;border:1px solid rgba(255,255,255,.08)}
+        .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+        /* ═══ RESPONSIVE ═══ */
+        @media(max-width:1024px){
+            .hero-inner{grid-template-columns:1fr;text-align:center}
+            .hero-p{margin:0 auto 36px}
+            .hero-btns{justify-content:center}
+            .hero-trust{justify-content:center}
+            .hero-visual{min-height:380px}
+            .orbit-center{width:320px;height:320px}
+            .main-product{width:240px;height:240px}
+            .orbit-item{width:68px;height:68px;border-radius:14px}
+            .feat-grid{grid-template-columns:repeat(2,1fr)}
+            .gal-grid{grid-template-columns:repeat(3,1fr)}
+            .det-grid{grid-template-columns:1fr;gap:48px}
+            .why-grid{grid-template-columns:repeat(2,1fr)}
+            .test-grid{grid-template-columns:1fr 1fr}
+            .hero-h1{font-size:40px}
+            .sec-t{font-size:30px}
+            .stats-inner{grid-template-columns:repeat(2,1fr)}
+            .stat-item:nth-child(2){border-right:none}
+        }
+        @media(max-width:768px){
+            .nav-menu{display:none}
+            .mob-btn{display:block}
+            .nav-menu.open{display:flex}
+            .ticker{display:none}
+            .nav{top:0}
+            .hero{padding:100px 16px 60px;min-height:auto}
+            .hero-h1{font-size:30px}
+            .hero-h2{font-size:17px}
+            .hero-visual{min-height:300px}
+            .orbit-center{width:260px;height:260px}
+            .main-product{width:190px;height:190px}
+            .orbit-item{width:55px;height:55px;border-radius:12px}
+            section{padding:64px 16px}
+            .feat-grid{grid-template-columns:1fr}
+            .gal-grid{grid-template-columns:repeat(2,1fr)}
+            .gal-item{min-height:220px}
+            .gal-item img{max-width:120px;max-height:130px}
+            .gal-item::after{display:none}
+            .why-grid{grid-template-columns:1fr}
+            .test-grid{grid-template-columns:1fr}
+            .cta-box{padding:40px 20px}
+            .cta-box h2{font-size:22px}
+            .hero-btns,.cta-btns{flex-direction:column;align-items:center}
+            .btn{width:100%;max-width:320px;justify-content:center}
+            .stats-inner{grid-template-columns:1fr 1fr;gap:0}
+            .stat-item{border-right:none!important;border-bottom:1px solid var(--bd)}
+            .stat-item:nth-child(3),.stat-item:nth-child(4){border-bottom:none}
+            .cmp-cell{padding:12px 14px;font-size:12px}
+            .cmp-cell:first-child{font-size:12px}
+        }
+    </style>
+</head>
+<body>
+
+<!-- Ticker -->
+<div class="ticker">
+    <div class="ticker-track">
+        <span><i class="fas fa-circle"></i> সরিষা বালিশ আবার স্টক এসেছে</span>
+        <span><i class="fas fa-circle"></i> নবজাতকের জন্য সবচেয়ে নিরাপদ বালিশ</span>
+        <span><i class="fas fa-circle"></i> সারাদেশে ক্যাশ অন ডেলিভারি</span>
+        <span><i class="fas fa-circle"></i> ১০০% দেশি মাঘি সরিষা ব্যবহৃত</span>
+        <span><i class="fas fa-circle"></i> প্রিমিয়াম কোয়ালিটি গ্যারান্টি</span>
+        <span><i class="fas fa-circle"></i> অগ্রিম কোনো টাকা লাগবে না</span>
+        <span><i class="fas fa-circle"></i> সরিষা বালিশ আবার স্টক এসেছে</span>
+        <span><i class="fas fa-circle"></i> নবজাতকের জন্য সবচেয়ে নিরাপদ বালিশ</span>
+        <span><i class="fas fa-circle"></i> সারাদেশে ক্যাশ অন ডেলিভারি</span>
+        <span><i class="fas fa-circle"></i> ১০০% দেশি মাঘি সরিষা ব্যবহৃত</span>
+        <span><i class="fas fa-circle"></i> প্রিমিয়াম কোয়ালিটি গ্যারান্টি</span>
+        <span><i class="fas fa-circle"></i> অগ্রিম কোনো টাকা লাগবে না</span>
+    </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">
+            <img src="https://z-cdn-media.chatglm.cn/files/f3f3248d-e886-45d5-90ac-2f1ac797db9e.png?auth_key=1877321012-988212f393ec41b9b84073f16cbab082-0-d64cbff709b327f13650fa7f5f7e29ec" alt="BabuToys">
+        </a>
+        <div class="nav-menu" id="navMenu">
+            <a href="#features">কেন সেরা</a>
+            <a href="#gallery">গ্যালারি</a>
+            <a href="#details">বিবরণ</a>
+            <a href="#reviews">রিভিউ</a>
+            <a href="#order" class="nav-cta"><i class="fab fa-facebook-messenger"></i> অর্ডার</a>
+        </div>
+        <button class="mob-btn" id="mobBtn" aria-label="মেনু"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+    <div class="hero-bg">
+        <div class="hero-blob b1"></div>
+        <div class="hero-blob b2"></div>
+        <div class="hero-blob b3"></div>
+        <div class="hero-grain"></div>
+    </div>
+    <div class="hero-inner">
+        <div class="hero-content">
+            <div class="hero-tag">
+                <div class="dot"></div>
+                স্টক এসেছে — সীমিত পরিমাণে
+            </div>
+            <h1 class="hero-h1">আপনার শিশুর জন্য<br><span class="grad">সেরা সরিষা বালিশ</span></h1>
+            <p class="hero-h2">BabuToys Mustard Pillow (সরিষা বালিশ)</p>
+            <p class="hero-p">নবজাতকের মাথার সঠিক গোলাকার আকৃতি তৈরি করতে এবং Flat Head Syndrome প্রতিরোধে ১৩০০ গ্রাম দেশি মাঘি সরিষা দিয়ে তৈরি প্রিমিয়াম বালিশ।</p>
+            <div class="hero-btns">
+                <a href="https://m.me/BabuToyss" class="btn btn-p" target="_blank"><i class="fab fa-facebook-messenger"></i> এখনই অর্ডার করুন</a>
+                <a href="#details" class="btn btn-s"><i class="fas fa-play-circle"></i> বিস্তারিত দেখুন</a>
+            </div>
+            <div class="hero-trust">
+                <div class="trust-pill"><div class="ic ic-g"><i class="fas fa-leaf"></i></div>১০০% প্রাকৃতিক</div>
+                <div class="trust-pill"><div class="ic ic-b"><i class="fas fa-truck"></i></div>ক্যাশ অন ডেলিভারি</div>
+                <div class="trust-pill"><div class="ic ic-o"><i class="fas fa-undo"></i></div>রিটার্ন সুবিধা</div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="orbit-center" id="orbitCenter">
+                <div class="orbit-ring"></div>
+                <div class="orbit-ring r2"></div>
+                <div class="orbit-ring r3"></div>
+                <div class="sparkle sp1"></div>
+                <div class="sparkle sp2"></div>
+                <div class="sparkle sp3"></div>
+                <div class="sparkle sp4"></div>
+                <div class="sparkle sp5"></div>
+                <div class="sparkle sp6"></div>
+                <div class="main-product" onclick="openLB(this.querySelector('img').src)">
+                    <img src="https://i.ibb.co.com/FqXbLssf/678400536-122191419908874122-6375226809126825592-n-removebg-preview.png" alt="সরিষা বালিশ">
+                </div>
+                <div class="orbit-item o1" onclick="openLB(this.querySelector('img').src)"><img src="https://i.ibb.co.com/fzHYb1j4/674610465-122191419950874122-6243221105542340622-n-removebg-preview.png" alt="বালিশ"></div>
+                <div class="orbit-item o2" onclick="openLB(this.querySelector('img').src)"><img src="https://i.ibb.co.com/JRqbr1Bh/677272715-122191419998874122-1279864552742464889-n-removebg-preview.png" alt="বালিশ"></div>
+                <div class="orbit-item o3" onclick="openLB(this.querySelector('img').src)"><img src="https://i.ibb.co.com/210HVMSj/678269904-122191420076874122-6728955273245348264-n-removebg-preview.png" alt="বালিশ"></div>
+                <div class="orbit-item o4" onclick="openLB(this.querySelector('img').src)"><img src="https://i.ibb.co.com/Q3MHnjt6/676908424-122191420196874122-8151762357735128655-n-removebg-preview.png" alt="বালিশ"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<div class="stats sr">
+    <div class="stats-inner">
+        <div class="stat-item">
+            <div class="stat-num" data-target="1300">0<span>g</span></div>
+            <div class="stat-lbl">দেশি মাঘি সরিষা</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num" data-target="100">0<span>%</span></div>
+            <div class="stat-lbl">প্রাকৃতিক কটন</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num" data-target="500">0<span>+</span></div>
+            <div class="stat-lbl">সন্তুষ্ট গ্রাহক</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num" data-target="5">0<span>⭐</span></div>
+            <div class="stat-lbl">গড় রেটিং</div>
+        </div>
+    </div>
+</div>
+
+<!-- Features -->
+<section class="features" id="features">
+    <div class="container">
+        <div class="sec-head sr">
+            <div class="sec-tag">কেন সেরা</div>
+            <h2 class="sec-t">BabuToys সরিষা বালিশ<br>কেন সেরা পছন্দ?</h2>
+            <p class="sec-desc">প্রতিটি বিবরণ ভেবেচিন্তে ডিজাইন করা হয়েছে আপনার সোনামণির জন্য</p>
+        </div>
+        <div class="feat-grid">
+            <div class="feat sr d1">
+                <div class="feat-ic fi-p"><i class="fas fa-head-side-virus"></i></div>
+                <h3>Flat Head প্রতিরোধ</h3>
+                <p>নবজাতকের নরম মাথায় সাধারণ বালিশে চ্যাপ্টা হওয়া রোধে সবচেয়ে কার্যকরী সমাধান।</p>
+            </div>
+            <div class="feat sr d2">
+                <div class="feat-ic fi-k"><i class="fas fa-circle-notch"></i></div>
+                <h3>গোল আকৃতি তৈরি</h3>
+                <p>শিশুর মাথা স্বাভাবিক সুন্দর গোল আকৃতি ধারণ করতে সাহায্য করে প্রতিদিনের ব্যবহারে।</p>
+            </div>
+            <div class="feat sr d3">
+                <div class="feat-ic fi-y"><i class="fas fa-moon"></i></div>
+                <h3>নিরবিচ্ছিন্ন ঘুম</h3>
+                <p>কোমল তুলতুলে ভাবে আরামদায়ক গভীর ঘুম নিশ্চিত করে, যা শিশুর দ্রুত বৃদ্ধিতে সাহায্য করে।</p>
+            </div>
+            <div class="feat sr d4">
+                <div class="feat-ic fi-g"><i class="fas fa-shield-virus"></i></div>
+                <h3>ঠান্ডা-অ্যালার্জি প্রতিরোধ</h3>
+                <p>সরিষা বীজের প্রাকৃতিক ভেষজ গুণ ঠান্ডাজনিত সমস্যা ও অ্যালার্জি থেকে সুরক্ষা দেয়।</p>
+            </div>
+            <div class="feat sr d5">
+                <div class="feat-ic fi-p"><i class="fas fa-cogs"></i></div>
+                <h3>চেইন/জিপার সিস্টেম</h3>
+                <p>সহজে সরিষা বের করে রোদে শুকানো এবং প্রয়োজনমতো পরিমাণ অ্যাডজাস্ট করার সুবিধা।</p>
+            </div>
+            <div class="feat sr d6">
+                <div class="feat-ic fi-k"><i class="fas fa-seedling"></i></div>
+                <h3>প্রোসেসড দেশি সরিষা</h3>
+                <p>পরিষ্কার দেশি মাঘি সরিষা — ধুয়ে, প্রোসেস করে, রোদে শুকিয়ে প্যাক করা হয়।</p>
+            </div>
+            <div class="feat sr d7">
+                <div class="feat-ic fi-y"><i class="fas fa-tshirt"></i></div>
+                <h3>১০০% কটন কাভার</h3>
+                <p>নরম, ব্রিদেবল ও ওয়াশেবল কাভার — সেনসিটিভ স্কিনের জন্য একদম পারফেক্ট।</p>
+            </div>
+            <div class="feat sr d8">
+                <div class="feat-ic fi-g"><i class="fas fa-palette"></i></div>
+                <h3>অতিরিক্ত কাভার সুবিধা</h3>
+                <p>আলাদা কালারফুল কাভার নেওয়ার সুবিধা — দ্রুত নোংরা হলে সহজে পরিবর্তন করুন।</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery" id="gallery">
+    <div class="container">
+        <div class="sec-head sr">
+            <div class="sec-tag">প্রোডাক্ট গ্যালারি</div>
+            <h2 class="sec-t">বিভিন্ন ডিজাইনে<br>সরিষা বালিশ কালেকশন</h2>
+            <p class="sec-desc">প্রিমিয়াম মানের কাপড় ও সেলাইয়ে তৈরি সুন্দর বালিশ কাভার</p>
+        </div>
+        <div class="gal-grid">
+            <div class="gal-item sr d1" onclick="openLB(this.querySelector('img').src)">
+                <div class="gal-badge">বেস্ট সেলার</div>
+                <img src="https://i.ibb.co.com/FqXbLssf/678400536-122191419908874122-6375226809126825592-n-removebg-preview.png" alt="ডিজাইন ১">
+                <div class="gal-lbl">প্রিমিয়াম কালেকশন</div>
+            </div>
+            <div class="gal-item sr d2" onclick="openLB(this.querySelector('img').src)">
+                <img src="https://i.ibb.co.com/fzHYb1j4/674610465-122191419950874122-6243221105542340622-n-removebg-preview.png" alt="ডিজাইন ২">
+                <div class="gal-lbl">ক্লাসিক স্টাইল</div>
+            </div>
+            <div class="gal-item sr d3" onclick="openLB(this.querySelector('img').src)">
+                <div class="gal-badge">নতুন</div>
+                <img src="https://i.ibb.co.com/JRqbr1Bh/677272715-122191419998874122-1279864552742464889-n-removebg-preview.png" alt="ডিজাইন ৩">
+                <div class="gal-lbl">কালারফুল ডিজাইন</div>
+            </div>
+            <div class="gal-item sr d4" onclick="openLB(this.querySelector('img').src)">
+                <img src="https://i.ibb.co.com/210HVMSj/678269904-122191420076874122-6728955273245348264-n-removebg-preview.png" alt="ডিজাইন ৪">
+                <div class="gal-lbl">সফট টাচ</div>
+            </div>
+            <div class="gal-item sr d5" onclick="openLB(this.querySelector('img').src)">
+                <img src="https://i.ibb.co.com/Q3MHnjt6/676908424-122191420196874122-8151762357735128655-n-removebg-preview.png" alt="ডিজাইন ৫">
+                <div class="gal-lbl">লেস ডিজাইন</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Details -->
+<section class="details" id="details">
+    <div class="container">
+        <div class="det-grid">
+            <div class="det-img sr" onclick="openLB(this.querySelector('img').src)">
+                <img src="https://i.ibb.co.com/JRqbr1Bh/677272715-122191419998874122-1279864552742464889-n-removebg-preview.png" alt="বিস্তারিত">
+                <div class="float-badge"><i class="fas fa-check-circle"></i> প্রিমিয়াম কোয়ালিটি</div>
+            </div>
+            <div>
+                <div class="sr">
+                    <div class="sec-tag">পণ্যের বিবরণ</div>
+                    <h2 class="sec-t" style="text-align:left">প্রতিটি বিবরণ<br>পরিষ্কারভাবে</h2>
+                    <p class="sec-desc" style="text-align:left;margin:0">আপনার শিশুর জন্য সেরা মানের উপাদান দিয়ে তৈরি, প্রতিটি ধাপে মান নিয়ন্ত্রণ করা হয়েছে।</p>
+                </div>
+                <ul class="spec-list">
+                    <li class="spec sr d1">
+                        <div class="s-ic"><i class="fas fa-weight-hanging"></i></div>
+                        <div><strong>সরিষার পরিমাণ: ১৩০০ গ্রাম</strong><span>১০০% দেশি মাঘি সরিষা</span></div>
+                    </li>
+                    <li class="spec sr d2">
+                        <div class="s-ic"><i class="fas fa-ruler-combined"></i></div>
+                        <div><strong>সাইজ: ৯" × ১৩"</strong><span>নবজাতকের জন্য পারফেক্ট সাইজ</span></div>
+                    </li>
+                    <li class="spec sr d3">
+                        <div class="s-ic"><i class="fas fa-wind"></i></div>
+                        <div><strong>ধোয়া ও প্রোসেস করা সরিষা</strong><span>আগে ধুয়ে, প্রোসেস করে, রোদে শুকিয়ে</span></div>
+                    </li>
+                    <li class="spec sr d4">
+                        <div class="s-ic"><i class="fas fa-sliders-h"></i></div>
+                        <div><strong>চেইন সিস্টেম — সহজে অ্যাডজাস্টেবল</strong><span>সরিষার পরিমাণ কমানো-বাড়ানো সহজ</span></div>
+                    </li>
+                    <li class="spec sr d5">
+                        <div class="s-ic"><i class="fas fa-gem"></i></div>
+                        <div><strong>প্রিমিয়াম কাভার</strong><span>১০০% কটন, নরম, ওয়াশেবল ও লেস-ডিজাইন</span></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Comparison -->
+<section class="compare" id="compare">
+    <div class="container">
+        <div class="sec-head sr">
+            <div class="sec-tag">তুলনা</div>
+            <h2 class="sec-t">সাধারণ বালিশের সাথে তুলনা</h2>
+            <p class="sec-desc">কেন BabuToys সরিষা বালিশ অন্য যেকোনো বালিশের চেয়ে সেরা</p>
+        </div>
+        <div class="cmp-table sr">
+            <div class="cmp-row hdr">
+                <div class="cmp-cell">বৈশিষ্ট্য</div>
+                <div class="cmp-cell">BabuToys সরিষা বালিশ <span class="best-badge">সেরা</span></div>
+                <div class="cmp-cell">সাধারণ বালিশ</div>
+            </div>
+            <div class="cmp-row"><div class="cmp-cell">Flat Head প্রতিরোধ</div><div class="cmp-cell"><i class="fas fa-check-circle chk"></i></div><div class="cmp-cell"><i class="fas fa-times-circle x-mark"></i></div></div>
+            <div class="cmp-row"><div class="cmp-cell">গোল আকৃতি তৈরি</div><div class="cmp-cell"><i class="fas fa-check-circle chk"></i></div><div class="cmp-cell"><i class="fas fa-times-circle x-mark"></i></div></div>
+            <div class="cmp-row"><div class="cmp-cell">ভেষজ সুরক্ষা (ঠান্ডা-অ্যালার্জি)</div><div class="cmp-cell"><i class="fas fa-check-circle chk"></i></div><div class="cmp-cell"><i class="fas fa-times-circle x-mark"></i></div></div>
+            <div class="cmp-row"><div class="cmp-cell">সরিষার পরিমাণ অ্যাডজাস্ট</div><div class="cmp-cell"><i class="fas fa-check-circle chk"></i></div><div class="cmp-cell"><i class="fas fa-times-circle x-mark"></i></div></div>
+            <div class="cmp-row"><div class="cmp-cell">১০০% প্রাকৃতিক উপাদান</div><div class="cmp-cell"><i class="fas fa-check-circle chk"></i></div><div class="cmp-cell"><i class="fas fa-times-circle x-mark"></i></div></div>
+            <div class="cmp-row"><div class="cmp-cell">ওয়াশেবল কটন কাভার</div><div class="cmp-cell"><i class="fas fa-check-circle chk"></i></div><div class="cmp-cell"><i class="fas fa-minus-circle" style="color:var(--yw-d)"></i></div></div>
+            <div class="cmp-row"><div class="cmp-cell">প্রিমিয়াম লেস ডিজাইন</div><div class="cmp-cell"><i class="fas fa-check-circle chk"></i></div><div class="cmp-cell"><i class="fas fa-times-circle x-mark"></i></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="reviews">
+    <div class="container">
+        <div class="sec-head sr">
+            <div class="sec-tag">ক্রেতাদের মতামত</div>
+            <h2 class="sec-t">মায়েরা কি বলছেন?</h2>
+            <p class="sec-desc">আমাদের সন্তুষ্ট গ্রাহকদের অভিজ্ঞতা</p>
+        </div>
+        <div class="test-grid">
+            <div class="test sr d1">
+                <div class="test-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>আমার বাবুর মাথা একদম গোল হয়েছে! ডাক্তারও বলেছেন সরিষা বালিশ ব্যবহার করায় ভালো হয়েছে। কোয়ালিটি অনেক ভালো।</p>
+                <div class="test-author">
+                    <div class="test-avatar" style="background:var(--pr)">ফ</div>
+                    <div><strong>ফাতেমা আক্তার</strong><span>ঢাকা</span></div>
+                </div>
+            </div>
+            <div class="test sr d2">
+                <div class="test-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>দ্বিতীয় সন্তানের জন্য নিয়েছি। প্রথম সন্তানের সময় ব্যবহার করিনি, মাথা একটু চ্যাপ্টা হয়ে গিয়েছিল। এবার সমস্যা হয়নি!</p>
+                <div class="test-author">
+                    <div class="test-avatar" style="background:var(--pk)">ন</div>
+                    <div><strong>নুসরাত জাহান</strong><span>চট্টগ্রাম</span></div>
+                </div>
+            </div>
+            <div class="test sr d3">
+                <div class="test-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>চেইন সিস্টেমটা খুবই ভালো লাগছে। সহজে সরিষা বের করে রোদে শুকাতে পারি। কাভারের কোয়ালিটিও চমৎকার।</p>
+                <div class="test-author">
+                    <div class="test-avatar" style="background:var(--yw-d)">র</div>
+                    <div><strong>রুমানা ইসলাম</strong><span>সিলেট</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Order -->
+<section class="why" id="why">
+    <div class="container">
+        <div class="sec-head sr">
+            <div class="sec-tag">এখনই অর্ডার</div>
+            <h2 class="sec-t">কেন এখনই<br>অর্ডার করবেন?</h2>
+            <p class="sec-desc">আপনার শিশুর সুরক্ষা দিন, দেরি করলে স্টক শেষ হয়ে যেতে পারে</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-card sr d1">
+                <div class="why-ic"><i class="fas fa-baby-carriage"></i></div>
+                <h3>সব বয়সীর জন্য</h3>
+                <p>তবে নবজাতকের জন্য সবচেয়ে বেশি প্রয়োজনীয়। প্রথম মাস থেকেই ব্যবহার শুরু করুন।</p>
+            </div>
+            <div class="why-card sr d2">
+                <div class="why-ic"><i class="fas fa-check-double"></i></div>
+                <h3>নিরাপদ ও স্বাস্থ্যকর</h3>
+                <p>১০০% দেশি সরিষা ও কটন দিয়ে তৈরি। কোনো ক্ষতিকর রাসায়নিক বা সিন্থেটিক উপাদান নেই।</p>
+            </div>
+            <div class="why-card sr d3">
+                <div class="why-ic"><i class="fas fa-hand-holding-heart"></i></div>
+                <h3>পুরানো কাপড় নয়</h3>
+                <p>পুরানো কাপড়ের বালিশ ব্যবহার না করে আপনার শিশুকে দিন প্রফেশনাল সাপোর্ট।</p>
+            </div>
+            <div class="why-card sr d4">
+                <div class="why-ic"><i class="fas fa-money-bill-wave"></i></div>
+                <h3>অগ্রিম টাকা নেই</h3>
+                <p>অগ্রিম ১ টাকাও পেমেন্ট করতে হবে না! প্রোডাক্ট হাতে পেয়ে তারপর পেমেন্ট করুন।</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="order">
+    <div class="cta-box sr">
+        <h2>🎁 আজই অর্ডার করুন — সীমিত স্টক!</h2>
+        <p>আপনার সোনামণির জন্য সেরা সরিষা বালিশ। দেরি না করে এখনই অর্ডার করুন।</p>
+        <div class="cta-btns">
+            <a href="https://m.me/BabuToyss" class="btn btn-msg" target="_blank"><i class="fab fa-facebook-messenger"></i> Messenger এ অর্ডার</a>
+            <a href="https://wa.me/8801619703227" class="btn btn-wa" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp এ অর্ডার</a>
+        </div>
+        <div class="cta-phone"><i class="fas fa-phone-alt"></i> কল করুন: <a href="tel:+8801619703227">01619-703227</a></div>
+        <div class="cta-note"><i class="fas fa-shield-alt"></i> ক্যাশ অন ডেলিভারি + রিটার্ন সুবিধা • অগ্রিম কোনো টাকা লাগবে না</div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="foot">
+    <div class="foot-inner">
+        <div class="foot-logo">
+            <img src="https://z-cdn-media.chatglm.cn/files/f3f3248d-e886-45d5-90ac-2f1ac797db9e.png?auth_key=1877321012-988212f393ec41b9b84073f16cbab082-0-d64cbff709b327f13650fa7f5f7e29ec" alt="BabuToys">
+        </div>
+        <p>সরিষা বালিশ — নবজাতকের জন্য সেরা বালিশ</p>
+        <p style="font-size:12px;margin-top:4px;opacity:.6">BABUTOYS.COM</p>
+        <div class="foot-links">
+            <a href="https://m.me/BabuToyss" target="_blank"><i class="fab fa-facebook-messenger"></i> Messenger</a>
+            <a href="https://wa.me/8801619703227" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="tel:+8801619703227"><i class="fas fa-phone-alt"></i> 01619-703227</a>
+        </div>
+        <p class="foot-copy">© ২০২৫ BabuToys — সর্বস্বত্ব সংরক্ষিত</p>
+    </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" onclick="closeLB()">
+    <button class="lb-x" onclick="closeLB()"><i class="fas fa-times"></i></button>
+    <img src="" alt="প্রোডাক্ট" id="lbImg">
+</div>
+
+<!-- Back to Top -->
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="উপরে"><i class="fas fa-arrow-up"></i></button>
+
+<!-- Toast -->
+<div class="toast" id="toast"><i class="fas fa-check-circle" style="color:var(--yw)"></i><span id="toastTxt"></span></div>
+
+<script>
+// ═══ NAV ═══
+const nav=document.getElementById('nav'),btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>{
+    nav.classList.toggle('scrolled',scrollY>60);
+    btt.classList.toggle('vis',scrollY>600);
+});
+
+// ═══ MOBILE MENU ═══
+const mobBtn=document.getElementById('mobBtn'),navMenu=document.getElementById('navMenu');
+let mOpen=false;
+mobBtn.addEventListener('click',()=>{
+    mOpen=!mOpen;
+    navMenu.classList.toggle('open',mOpen);
+    mobBtn.innerHTML=mOpen?'<i class="fas fa-times"></i>':'<i class="fas fa-bars"></i>';
+});
+navMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mOpen=false;navMenu.classList.remove('open');mobBtn.innerHTML='<i class="fas fa-bars"></i>';}));
+
+// ═══ SCROLL REVEAL ═══
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');if(e.target.querySelector('.stat-num'))animateCount(e.target.querySelector('.stat-num'));}});},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.sr').forEach(el=>obs.observe(el));
+
+// ═══ COUNTER ═══
+function animateCount(el){
+    if(el.dataset.done)return;el.dataset.done='1';
+    const target=+el.dataset.target,suffix=el.querySelector('span')?.textContent||'',dur=1500;let start=null;
+    const step=ts=>{if(!start)start=ts;const p=Math.min((ts-start)/dur,1),e=1-Math.pow(1-p,3);el.textContent=Math.floor(e*target)+suffix;if(p<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step);
+}
+
+// ═══ LIGHTBOX ═══
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+function openLB(src){lbImg.src=src;lb.classList.add('on');document.body.style.overflow='hidden';}
+function closeLB(){lb.classList.remove('on');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();});
+
+// ═══ TOAST ═══
+function showToast(msg){const t=document.getElementById('toast');document.getElementById('toastTxt').textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3500);}
+setTimeout(()=>showToast('🎉 সরিষা বালিশ আবার স্টক এসেছে!'),2500);
+
+// ═══ 3D TILT ═══
+if(window.innerWidth>768){
+    const oc=document.getElementById('orbitCenter'),mp=document.querySelector('.main-product');
+    oc.addEventListener('mousemove',e=>{const r=oc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;mp.style.animation='none';mp.style.transform=`translate(-50%,-50%) perspective(800px) rotateY(${x*25}deg) rotateX(${-y*25}deg) scale(1.06)`;});
+    oc.addEventListener('mouseleave',()=>{mp.style.animation='heroFloat 6s ease-in-out infinite';mp.style.transform='';});
+}
+
+// ═══ SMOOTH SCROLL ═══
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t){window.scrollTo({top:t.getBoundingClientRect().top+pageYOffset-100,behavior:'smooth'});}});});
+</script>
+</body>
+</html>
